@@ -1,6 +1,0 @@
-node_modules
-client/dist
-.env
-*.log
-db/historique.json
-db/historique.local.json
