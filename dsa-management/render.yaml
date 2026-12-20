@@ -1,0 +1,41 @@
+# Déploiement Render : base PostgreSQL + application (API + interface) en un seul service.
+# IMPORTANT : choisir des plans payants. Une base gratuite Render est supprimée après 30 jours.
+databases:
+  - name: dsa-db
+    plan: basic-256mb
+    region: frankfurt
+    databaseName: dsa
+    user: dsa
+
+services:
+  - type: web
+    name: dsa-management
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: cd client && npm ci && npm run build && cd ../server && npm ci
+    startCommand: cd server && if [ "$IMPORT_HISTORIQUE" = "true" ]; then node src/import-historique.js; fi; node src/index.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: dsa-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ALLOWED_ORIGINS      # adresse Netlify de l'interface, ex. https://xxx.netlify.app (vide si Render seul)
+        sync: false
+      - key: TRUST_PROXY_HOPS     # 2 si l'interface passe par Netlify
+        value: "1"
+      - key: HISTORIQUE_PATH      # fichier secret Render (voir README)
+        value: /etc/secrets/historique.json
+      - key: IMPORT_HISTORIQUE
+        value: "true"

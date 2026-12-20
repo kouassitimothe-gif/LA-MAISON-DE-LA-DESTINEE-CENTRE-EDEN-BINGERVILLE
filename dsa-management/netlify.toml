@@ -1,0 +1,19 @@
+# Interface (React) sur Netlify. L'API et la base PostgreSQL restent sur Render.
+# Dans Netlify : Base directory = dossier de ce fichier. Remplacer l'adresse Render ci-dessous par celle du service créé.
+[build]
+  command = "cd client && npm ci && npm run build"
+  publish = "client/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://dsa-management.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
