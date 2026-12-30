@@ -1,0 +1,7 @@
+node_modules/
+.netlify/
+dist/
+server/generated.mjs
+.env
+.env.*
+!.env.example

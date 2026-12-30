@@ -1,0 +1,4 @@
+.login{min-height:100vh;display:grid;place-items:center;background:#f6f4f8;padding:1.5rem;color:#30103e}.login main{width:min(100%,430px);padding:2rem;background:white;border:1px solid #e4deea;border-radius:16px;box-shadow:0 10px 40px #30103e16}.login h1{font-size:2.1rem;margin:.8rem 0}.login p{margin-bottom:1rem}.login form{display:grid;gap:.75rem;margin:1.5rem 0}.login label{font-weight:700}.login input{border:1px solid #a998b6;border-radius:7px;padding:.75rem;font-size:1rem;width:100%}.login-error{color:#a3122a;font-weight:600}
+.login{background:radial-gradient(ellipse at 15% 20%,#63377a,transparent 55%),#21102f}
+.login main{background:#fdfbf8;border:1px solid #e9bb66;border-radius:20px;box-shadow:0 16px 60px #11071d50}
+.login h1{font-family:var(--serif);font-weight:400;letter-spacing:-.04em}

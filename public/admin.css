@@ -1,0 +1,67 @@
+.atelier{max-width:900px;padding-block:2.5rem 9rem}
+.atelier section{padding-block:2rem}
+.atelier .tete{margin-bottom:1rem}
+.fiche{padding:1rem 0 1.5rem;border-top:3px solid var(--violet)}
+.champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.25rem}
+.champs .plein{grid-column:1/-1}
+.champs label{margin-top:.8rem}
+.champs small{display:block;font-weight:400;font-size:1rem;color:var(--gris)}
+.fiche-actions{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:.75rem}
+.erreur{margin:.3rem 0 0;color:#a3122a;font-weight:700}
+[aria-invalid=true]{border-color:#a3122a}
+.barre{position:fixed;inset:auto 0 0;z-index:10}
+.barre .cadre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding-block:.8rem}
+.barre p{margin:0}
+@media(max-width:640px){.champs{grid-template-columns:minmax(0,1fr)}}
+.admin{background:#f6f4f8;color:#27202c;min-height:100vh}
+.admin-top{background:#30103e;color:#fff;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-top>div{display:flex;align-items:center;gap:12px}.admin-top small{display:block;color:#e9c77a;font-size:.83rem}
+.admin-layout{display:grid;grid-template-columns:246px minmax(0,1fr);min-height:calc(100vh - 80px)}
+.admin-nav{background:white;border-right:1px solid #e4deea;padding:24px 16px;display:flex;flex-direction:column;gap:6px}
+.admin-nav p{color:#6c6172;font-size:.72rem;font-weight:800;letter-spacing:.08em;margin:5px 12px 10px}
+.admin-nav button{border:0;background:transparent;color:#3d2548;text-align:left;padding:12px;border-radius:7px;font-weight:700;cursor:pointer}.admin-nav button.active{background:#3d1257;color:white}.admin-main{padding:30px clamp(18px,4vw,48px) 110px;max-width:1200px;width:100%;min-width:0}
+.admin-title{display:flex;justify-content:space-between;gap:15px;align-items:start;margin-bottom:24px}
+.admin-title h1{font-size:clamp(2rem,4vw,3rem);margin:0 0 8px}.admin-title p{color:#6c6172}.private{font-size:.83rem;font-weight:700;background:#e8e0ef;color:#3d1257;padding:8px 12px;border-radius:6px;white-space:nowrap}
+.admin-main section{background:#fff;padding:24px;border:1px solid #e4deea;border-radius:12px}
+.admin-main h2{font-size:2rem;margin-bottom:15px}.admin-main h3{font-size:1.3rem;margin:0}
+.admin-main .fiche{border-top:1px solid #e2dce8;margin-top:18px}.admin-main .tete{margin-bottom:12px}
+#photo-slots,#gallery-editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.photo-card{border:1px solid #e4deea;border-radius:9px;padding:14px;min-width:0}.photo-card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:#eee}.photo-card h3{margin:8px 0}.photo-card label{font-size:.9rem}.photo-card input{max-width:100%;margin-top:4px}.photo-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gallery-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:35px}.gallery-title h3{font-size:1.5rem}.admin-bottom{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#30103e;color:white;display:flex;align-items:center;justify-content:space-between;padding:14px 26px;gap:12px}.admin-bottom p{margin:0;font-size:.9rem}.admin-bottom button{flex-shrink:0}
+@media(max-width:800px){.admin-layout{grid-template-columns:1fr}.admin-nav{flex-direction:row;overflow-x:auto;padding:10px;gap:5px;border-right:0;border-bottom:1px solid #ddd}.admin-nav p{display:none}.admin-nav button{white-space:nowrap}.admin-main{padding:20px 12px 120px}.admin-main section{padding:16px}.admin-top{padding:10px 14px}.private{display:none}}
+@media(max-width:520px){#photo-slots,#gallery-editor{grid-template-columns:1fr}.admin-bottom{padding:10px;align-items:start;flex-direction:column}.admin-bottom button{width:100%}.gallery-title{flex-wrap:wrap}.admin-top .btn{font-size:.8rem}}
+
+.event-poster-edit{margin:20px 0;padding:16px;background:#f7f4fa;border-radius:8px}
+.event-poster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.event-poster-grid .photo-card{background:#fff}
+.event-poster-grid img{display:block;width:100%;height:auto;aspect-ratio:auto 1600/1457;object-fit:contain;background:transparent}
+@media(max-width:640px){.event-poster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.poster-edit-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.event-poster-edit{border:2px dashed #c5b2d3;background:#fbf9fd;margin-top:1.25rem}
+.poster-help{margin:10px 0;font-size:.9rem}
+.poster-empty{grid-column:1/-1;padding:12px;border:1px solid #e5dce9;border-radius:6px;background:#fff;margin:0}
+.poster-upload-status{font-size:.95rem;color:#3d1257;font-weight:700;margin:5px 0 0}
+
+/* Actions de session : visibles aussi sur mobile. */
+.admin-top-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.admin-top-actions .btn{font-size:.95rem;min-height:44px;padding:.5rem .85rem}
+@media(max-width:520px){.admin-top{flex-wrap:wrap}.admin-top-actions{width:100%;justify-content:stretch}.admin-top-actions .btn{flex:1;white-space:nowrap}}
+
+.logout-form{margin:0}.logout-form button{width:100%}@media(max-width:520px){.admin-top-actions .logout-form{flex:1}}
+
+/* Édition 2 — continuité de l’identité du site public */
+.admin{background:#f6f3f0;color:var(--encre)}
+.admin-top,.admin-bottom{background:#21102f}
+.admin-top{border-bottom:1px solid #e9bb6650}
+.admin-nav{background:#fdfbf8}
+.admin-nav button{border-radius:10px}
+.admin-nav button:not(.active):hover{background:#efe8f3}
+.admin-nav button.active{background:var(--violet)}
+.admin-main section{border-radius:16px;box-shadow:var(--ombre)}
+.admin-title h1,.admin-main h2{font-family:var(--serif);font-weight:400}
+.photo-card{border-radius:12px}
+.photo-card img{border-radius:8px}
+.private{background:#f6ecd6;color:#684615}
+.admin-bottom button{background:var(--or);color:#21102f;border-color:transparent}
+.admin-bottom button:hover{background:#f0ca87}
